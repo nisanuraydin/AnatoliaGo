@@ -1,0 +1,51 @@
+AnatoliaGo.com
+Bu internet sitesi, kullanıcıların Anadolu’yu daha rahat ve keyifli gezmesini sağlar.
+Aynı zamanda kullanıcılar gezdikleri rotaları paylaşarak etkileşim kurar ve diğer gezginlere yardımcı olur.
+
+Proje, Türkiye’deki şehirleri dijital bir platform üzerinden keşfetmeyi hedefler. Kullanıcılar şehir seçerek
+tarihi yapılar, müzeler ve yerel lezzet noktalarını etkileşimli haritada görüntüler. Konumlar 5 yıldız üzerinden
+puanlanabilir ve kişisel rotalar oluşturulabilir. “Keşfet” bölümünde topluluk tarafından paylaşılan rotalar
+görüntülenir ve şehir/tema filtreleri uygulanır.
+
+Sayfalar
+1) Anasayfa
+	- Airbnb benzeri arama alanı
+	- Aşağı kaydırıldıkça popüler yerler ve rota kartları
+	- Üst menüde giriş/menü erişimi
+
+2) Harita / Arama sayfası
+	- Etkileşimli harita, şehir ve konum işaretleri
+	- Filtre ve arama paneli
+	- Konumlar popup ile açılır (sayfa değişmeden)
+
+3) Profil sayfası
+	- Kullanıcının beğendiği konumlar
+	- Kendi oluşturduğu ve paylaştığı rotalar
+
+4) Sosyal / Keşfet sayfası
+	- Topluluk tarafından paylaşılan rotalar
+	- Zaman sıralaması ve şehir/tema filtreleri
+
+5) Giriş / Kayıt sayfası
+
+6) Admin panel
+
+Software Requirements
+Frontend: HTML, CSS, JavaScript (Zorunlu)
+Backend: PHP (Zorunlu)
+Database: MySQL (Zorunlu)
+
+Temel Veri Modeli
+User → User ID (PK), First Name, Last Name, Email, Password, TotalRoutesShared
+City → City ID (PK), Name, Plate Code
+Location → Location ID (PK), Name, Category, City ID (FK), Description, Image, AvgRating
+Rating → Rating ID (PK), Location ID (FK), User ID (FK), StarCount (1–5), Date
+Route → Route ID (PK), User ID (FK), City ID (FK), RouteName, IsPublic, Date
+RouteDetails → Detail ID (PK), Route ID (FK), Location ID (FK), OrderNumber
+
+Güncel Durum (10.05.2026)
+- Frontend: Ortak header/footer, harita Leaflet entegrasyonu, TR dil tutarlılığı ve link formatları tamamlandı.
+- Frontend: Kartlar backend entegrasyonuna hazır (data-* alanları ve örnek veri yapısı eklendi).
+- Backend: DB bağlantısı ve örnek API var; CRUD ve auth süreçleri bekliyor.
+- Database: Şema hazır; örnek veri ve performans düzenleri bekliyor.
+

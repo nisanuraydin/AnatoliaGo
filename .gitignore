@@ -1,0 +1,7 @@
+/uploads/avatars/*
+!.gitkeep
+.env
+.env.*
+!.env.example
+vendor/
+node_modules/

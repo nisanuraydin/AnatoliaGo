@@ -1,0 +1,239 @@
+Proje İlerleme Durumu (11.05.2026)
+
+Genel Durum (Kısa Özet)
+- Frontend: Görsel ve yapısal bütünlük büyük ölçüde tamamlandı; çoğu sayfada TR dil tutarlılığı sağlandı.
+- Backend: Temel DB bağlantısı, listeleme ve arama API’leri mevcut; CRUD yok.
+- Database: Şema hazır, seed veri ve performans düzenleri bekliyor.
+
+Son Yapılanlar (11.05.2026) - Arama Özeti
+- index.php: Ana sayfa arama alanı GET formuna dönüştürüldü (q parametresi).
+- explore.php: Arama sonuçları sayfaya eklendi; arama yapılınca rota listesi gizleniyor.
+- explore.php: Şehir eşleşmesi varsa sonuçlar yalnızca o şehirle sınırlandı.
+- api/search_places.php: Arama endpoint’i eklendi ve şehir öncelikli filtreleme sağlandı.
+- explore.php: PDO parametre hatası giderildi (ayrı parametreler).
+
+Son Yapılanlar (11.05.2026) - Kod İncelemesi Özeti
+- routes.php: Filtre paneline arama butonu eklendi (input + buton düzeni).
+- index.php: İl isimleri tutarlı hale getirildi (İstanbul/İzmir/Denizli/Antalya).
+- map.php: #map konteyneri ve Leaflet entegrasyonu aktif; sayfa yapısı stabil.
+- map.js: Harita konteyner kontrolü ve temel marker örnekleri mevcut.
+
+Not: Telefonlar için responsive kontrolü yapılacak (özellikle filtre sidebar ve kart gridleri).
+
+Detaylı Analiz
+
+1) Frontend - Yapısal Durum
+- Ortak şablon yapısı kuruldu: header/footer/close include dosyaları kullanılıyor.
+- Sayfalar arası tutarlılık sağlandı: nav/altbilgi tekrarları azaltıldı ve başlık/etiketler uyumlu.
+- Link formatı standardı: Detay sayfaları ?id= query parametresi ile çalışacak şekilde düzenlendi.
+- Harita sayfası Leaflet entegrasyonu çalışır hale getirildi; #map konteyneri ve JS guard eklendi.
+- Ana sayfa arayüz iyileştirmeleri: filtre taşması düzeltildi, arama alanı hero içinde ortalandı.
+
+2) Frontend - İçerik ve Dil Tutarlılığı
+- TR/EN karışık metinlerin çoğu Türkçeye çevrildi.
+- Kullanıcıya görünen başlıklar, butonlar ve açıklamalar TR diline çekildi (admin panel dahil).
+- Yer adları ve şehir isimleri daha tutarlı hale getirildi (ör. İstanbul, İzmir, Denizli).
+
+3) Frontend - Veri Bağlama Hazırlığı
+- Kartlar için data-* alanları eklendi (örn. data-location-id, data-route-id).
+- Explore sayfasında örnek veri dizisi ve döngü yapısı kullanıldı.
+- Harita sayfası sidebar kartlarında linkler ve id parametreleri uyumlu hale getirildi.
+
+4) Backend - Mevcut Durum
+- includes/db_connect.php: PDO tabanlı bağlantı dosyası mevcut.
+- api/get_places.php: points_of_interest tablosunu döndüren örnek JSON endpoint hazır.
+- api/search_places.php: q parametresi ile arama yapan JSON endpoint hazır.
+
+5) Database - Mevcut Durum
+- database/schema.sql mevcut ve temel tablo tasarımları tanımlı.
+
+Eksikler ve Yapılmamışlar
+
+1) Frontend (Kalanlar)
+- Tüm kart ve listelerin gerçek DB verileriyle dinamik beslenmesi.
+- Filtre/sıralama UI’larının gerçek backend sorgularına bağlanması.
+- Detay sayfalarının (konum/rota) statik içerikten DB tabanlı içeriğe geçmesi.
+
+2) Backend (Kalanlar)
+- Konum (Location) CRUD endpoint’leri.
+- Rota (Route, RouteDetails) CRUD endpoint’leri.
+- Yorumlama/puanlama (Rating/Comment) CRUD endpoint’leri.
+- Auth (login/register), session/token yönetimi, yetkilendirme.
+- Admin paneli için yönetim işlemleri (listeleme, ekleme, düzenleme, silme).
+- API standartları: hata yönetimi, doğrulama, pagination, filter/sort parametreleri.
+
+3) Database (Kalanlar)
+- Seed veri seti (şehirler, lokasyonlar, rotalar, örnek kullanıcılar).
+- İndeksleme ve performans düzenlemeleri (FK indeksleri, sık sorgulanan alanlar).
+
+Backend’e Geçiş İçin Hazır Olanlar
+- Frontend layout ve içerik sabitleri büyük ölçüde hazır.
+- Veri bağlama için id altyapısı ve link standardı mevcut.
+- Örnek API altyapısı ve DB bağlantısı hazır.
+
+Backend’e Geçiş Öncesi Riskler / Dikkat Noktaları
+- Statik içeriklerin DB şemasına birebir map edilmesi gerekebilir (ad/başlık/özet alanları).
+- Çok sayfa aynı veriyi kullanıyor; ortak sorgu/DTO yapısı netleştirilmeli.
+- Harita sayfası için konum koordinatları DB’de mutlaka olmalı.
+
+Önerilen Sıradaki Adımlar
+1) Seed veri oluştur ve schema.sql içine yükle.
+2) get_places.php ile aynı formatta konum listeleme ve detay endpoint’lerini aç.
+3) Rota listeleme ve rota detay endpoint’lerini ekle.
+4) Frontend kartlarını API verisine bağla (index, explore, map, routes).
+5) Auth ve admin CRUD adımlarına geç.
+
+Notlar
+- Detay sayfaları query parametre formatında ilerliyor (ör. location-detail.php?id=1).
+
+--------------------------------------------------
+Güncelleme (24.05.2026)
+
+Özet
+- Backend: locations/routes/ratings/cities için admin CRUD endpoint’leri eklendi.
+- Auth: register/login API’leri yazıldı ve auth sayfası API’ye bağlandı.
+- Frontend: index/explore/routes/konum/rota detay sayfaları DB verisine bağlandı.
+- Harita: locations üzerinden lat/lng ile marker basacak şekilde güncellendi.
+- Database: locations tablosuna lat/lng eklendi; seed verisi koordinatlarla güncellendi.
+- Admin panel: stats + konum/rota/puan/şehir yönetimi ve create/delete işlemleri aktif.
+
+Tamamlananlar (24.05.2026)
+1) Backend ve API
+	- api/locations (index/show) ve api/routes (index/show) üretim formatına alındı.
+	- api/get_places.php ve api/search_places.php yeni schema’ya uyarlandı.
+	- Auth API: api/auth/register.php ve api/auth/login.php eklendi.
+	- Admin API: api/admin/locations.php, routes.php, ratings.php, cities.php eklendi.
+	- includes/helpers/response.php, validate.php, auth.php eklendi/güncellendi.
+
+2) Frontend veri bağlama
+	- index.php: popüler ve masonry kartları DB’den çekiliyor.
+	- explore.php: arama sonuçları locations’a bağlandı, rota listesi DB’den geliyor.
+	- routes.php: rota kartları DB’den geliyor.
+	- location-detail.php / route-detail.php: detaylar DB’den geliyor.
+	- auth.php: login/register formları API’ye bağlandı.
+
+3) Harita entegrasyonu
+	- map.js: locations API’den lat/lng alarak marker oluşturuyor.
+
+4) Database
+	- locations tablosuna lat/lng eklendi (schema + seed güncellendi).
+	- seed.sql tek dosya kurulum olarak yeni şema ve veri içeriyor.
+
+Kalan İşler (Öncelikli)
+1) Admin panelde güncelleme (PUT) ekranları.
+2) Admin panelde kullanıcı yönetimi ve rol sistemi (opsiyonel).
+3) Auth sonrası oturum kontrolü (admin erişim kısıtı).
+4) Filtre/sıralama UI’larının API’ye tam bağlanması.
+5) Ortalama puan güncelleme (rating eklenince locations.avg_rating hesaplama).
+6) Harita panelinde filtre + arama entegrasyonu.
+
+--------------------------------------------------
+Güncelleme (24.05.2026) - Devam
+
+Tamamlananlar
+1) Admin CRUD UI + PUT
+	- Admin panelde konum/rota/puan/şehir için create/delete/update aktif.
+2) Kullanıcı yönetimi + rol sistemi
+	- Users tablosuna role alanı eklendi.
+	- Admin kullanıcı rol güncelleme UI + API eklendi.
+3) Admin erişim kısıtı
+	- Admin sayfası ve admin API’leri sadece admin role açık.
+4) Ortalama puan güncelleme
+	- Rating ekleme/güncelleme/silme sonrası locations.avg_rating yeniden hesaplanıyor.
+5) DB güncellemeleri
+	- Seed ve schema role/lat-lng uyumlu hale getirildi.
+
+Notlar
+- API testleri başarılı: locations ve routes endpoint’leri veri döndürüyor.
+
+Eksik Kalanlar (Sıradaki)
+1) Auth sonrası kullanıcı profili akışı (profile.php) ve logout.
+2) Admin panelde kullanıcı silme (opsiyonel) ve form reset butonları.
+3) Filtre/sıralama UI’larının API’ye tam bağlanması.
+4) Harita panelinde filtre + arama entegrasyonu.
+
+--------------------------------------------------
+Güncelleme (25.05.2026)
+
+Tamamlananlar
+1) Profil + oturum akışı
+	- profile.php oturum kontrolü ve kullanıcı verileri DB’den çekiliyor.
+	- logout.php eklendi ve header’da giriş/çıkış + admin linkleri dinamik.
+2) Admin kullanıcı yönetimi
+	- Kullanıcı silme (DELETE) eklendi.
+	- Admin formlarına “Sıfırla” butonları eklendi.
+3) Filtre/sıralama (kısmi)
+	- explore.php şehir filtresi ve sıralama (new/old) API sorgusuna bağlandı.
+
+Kalan İşler (Güncel)
+1) routes.php filtre/sıralama UI’larının API’ye bağlanması.
+2) Harita panelinde filtre + arama entegrasyonu (map.php + map.js).
+3) UI/UX: filtre seçimleri için görsel geri bildirim ve empty-state metinleri.
+
+Backend Başlangıç Planı (Dosya/Klasör ve Format)
+
+Başlangıç Sırası (Özet)
+1) Seed veri ve test dataset oluşturma
+2) API sözleşmesi (liste/detay/filtre/sayfalama) netleştirme
+3) Ortak yardımcılar (response/validation/auth) altyapısı
+4) Konum listesi + konum detayı endpoint’leri
+5) Rota listesi + rota detayı endpoint’leri
+6) Auth ve admin CRUD
+
+Önerilen Klasör Yapısı
+- api/
+	- locations/
+		- index.php (liste/filtre)
+		- show.php (detay)
+	- routes/
+		- index.php
+		- show.php
+	- auth/
+		- login.php
+		- register.php
+	- admin/
+		- locations.php
+		- routes.php
+- includes/
+	- db_connect.php
+	- helpers/
+		- response.php (JSON standardı)
+		- validate.php
+		- auth.php (yetki kontrolü)
+- database/
+	- schema.sql
+	- seed.sql
+
+Dosya Formatları ve Standartlar
+- Tüm API endpoint’leri JSON döndürür.
+- GET: query parametreleri; POST/PUT: JSON body.
+- Hata yönetimi: HTTP status + tutarlı error yapısı.
+- Önerilen response formatı: status, message, data, meta.
+
+İlk Sprintte Yapılacaklar
+- Seed veri dosyası hazırlanacak (şehirler, konumlar, rotalar).
+- api/locations/index.php ve api/locations/show.php yazılacak.
+- api/routes/index.php ve api/routes/show.php yazılacak.
+- Frontend kartları bu endpoint’lere bağlanacak.
+
+Backend’e Geçişte Net Başlangıç Adımları (Detaylı)
+1) database/seed.sql oluştur, schema ile uyumlu örnek veri ekle.
+2) api/locations/index.php: liste + filter/sort/pagination parametreleri.
+3) api/locations/show.php: id ile detay endpoint.
+4) api/routes/index.php ve api/routes/show.php: rota listesi ve detay.
+5) Frontend sayfaları (index, explore, map, routes) API verisine bağla.
+6) Auth (login/register) ve admin CRUD için ikinci sprint planı oluştur.
+
+API Sözleşmesi Taslağı (Özet)
+- GET /api/locations/index.php?city_id=&category=&q=&page=&limit=
+- GET /api/locations/show.php?id=
+- GET /api/routes/index.php?city_id=&theme=&q=&page=&limit=
+- GET /api/routes/show.php?id=
+
+Responsive Kontrol Listesi (TODO)
+- routes.php sidebar + kart kolonları (mobilde tam genişlik, buton satır kırılması).
+- map.php: panel ve harita alanı mobilde dikey akış.
+- index.php: filtre şeridi ve masonry grid mobil görünüm.
+
+
+---telefonlar için responsive yapmayı unutma!
